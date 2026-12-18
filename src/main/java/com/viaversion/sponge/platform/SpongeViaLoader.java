@@ -19,8 +19,11 @@ package com.viaversion.sponge.platform;
 
 import com.viaversion.sponge.ViaSpongeLoader;
 import com.viaversion.sponge.listeners.UpdateListener;
+import com.viaversion.sponge.providers.SpongeSessionAuthenticationProvider;
+import com.viaversion.viaversion.api.Via;
 import com.viaversion.viaversion.api.platform.PlatformTask;
 import com.viaversion.viaversion.api.platform.ViaPlatformLoader;
+import com.viaversion.viaversion.protocols.v26_3to26_4.provider.SessionAuthenticationProvider;
 import java.util.HashSet;
 import java.util.Set;
 import org.spongepowered.api.Sponge;
@@ -49,6 +52,8 @@ public final class SpongeViaLoader implements ViaPlatformLoader {
     public void load() {
         // Update Listener
         registerListener(new UpdateListener());
+
+        Via.getManager().getProviders().use(SessionAuthenticationProvider.class, new SpongeSessionAuthenticationProvider());
     }
 
     @Override
